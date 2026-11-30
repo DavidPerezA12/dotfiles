@@ -30,10 +30,6 @@ DISABLE_UNTRACKED_FILES_DIRTY="true"
 
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 
-# Completions from tools installed outside Homebrew. They have to be in fpath
-# before Oh My Zsh runs compinit.
-[[ -d "$HOME/.grok/completions/zsh" ]] && fpath=("$HOME/.grok/completions/zsh" $fpath)
-
 if [[ -r "$ZSH/oh-my-zsh.sh" ]]; then
   source "$ZSH/oh-my-zsh.sh"
 fi
@@ -73,8 +69,6 @@ brew_prefix="${HOMEBREW_PREFIX:-/opt/homebrew}"
 export BUN_INSTALL="$HOME/.bun"
 export NVM_DIR="$HOME/.nvm"
 path_prepend "$HOME/.local/bin"
-path_prepend "$HOME/.grok/bin"
-path_prepend "$HOME/.kilo/bin"
 path_prepend "$HOME/.opencode/bin"
 path_prepend "$BUN_INSTALL/bin"
 path_prepend "$brew_prefix/opt/curl/bin"

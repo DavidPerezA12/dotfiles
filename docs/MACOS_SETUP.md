@@ -148,9 +148,9 @@ Things without a cask or with their own installer:
 - [Cisco Packet Tracer](https://www.netacad.com/resources/lab-downloads), needs
   a Netacad account.
 - Android SDK packages, with `sdkmanager` once `android-commandlinetools` is in.
-- Agent CLIs from their own installers, into `~/.local/bin` or their own
-  folder: Grok (`~/.grok`), Kilo (`~/.kilo`), Muse and Jan. The mini's
-  standalone OpenCode uses `~/.opencode/bin`, which `zshrc` adds when present.
+- Agent CLIs from their own installers, into `~/.local/bin`: Muse and Jan.
+  The mini's standalone OpenCode uses `~/.opencode/bin`, which `zshrc` adds
+  when present.
 
 ## macOS defaults
 
