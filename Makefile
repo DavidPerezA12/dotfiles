@@ -1,7 +1,7 @@
 SHELL := /usr/bin/env bash
 export HOMEBREW_NO_ENV_HINTS := 1
 
-.PHONY: help install quick verify lint test brew-check apps-check macos nvim-sync nvim-health
+.PHONY: help install quick verify lint test brew-check brew-check-mini apps-check macos nvim-sync nvim-health
 
 help:
 	@printf '%s\n' 'Targets:'
@@ -9,6 +9,7 @@ help:
 	@printf '  %-12s %s\n' 'quick' 'Relink config only; no downloads or app settings'
 	@printf '  %-12s %s\n' 'verify' 'Lint, Brewfile, and the installer checks (links, SSH, iTerm2, prompt, Neovim)'
 	@printf '  %-12s %s\n' 'lint' 'shellcheck and shell syntax'
+	@printf '  %-12s %s\n' 'brew-check-mini' 'Check the reference mini Homebrew inventory without installing'
 	@printf '  %-12s %s\n' 'test' 'Test installer modes in a temporary home, without downloads'
 	@printf '  %-12s %s\n' 'brew-check' 'Check that everything in Brewfile is installed'
 	@printf '  %-12s %s\n' 'apps-check' 'List the apps in Brewfile.apps that are missing (never fails)'
@@ -39,6 +40,9 @@ test:
 
 brew-check:
 	brew bundle check --no-upgrade --file ./Brewfile
+
+brew-check-mini:
+	brew bundle check --no-upgrade --file ./Brewfile.mini
 
 # Apps are optional and AlDente is laptop-only, so this only reports.
 apps-check:

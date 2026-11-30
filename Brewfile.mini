@@ -1,0 +1,41 @@
+# Homebrew-managed shared tools and apps present on the reference Mac mini.
+# Server-only packages: Serverfiles/Brewfile. Other installation methods and
+# existing configuration: Serverfiles/docs/MINI_PROFILE.md.
+# Check only: make brew-check-mini. This inventory does not select new installs.
+
+# Terminal and editor
+brew "git"
+brew "gh"
+brew "neovim"
+brew "tmux"
+brew "curl"
+brew "wget"
+brew "ripgrep"
+brew "fd"
+brew "fzf"
+brew "lazygit"
+brew "shellcheck"
+brew "actionlint"
+cask "iterm2"
+cask "font-hack-nerd-font"
+cask "font-meslo-lg-nerd-font"
+
+# Development: Homebrew Node and JDK 17, rather than the full shared catalog.
+brew "node"
+brew "openjdk@17"
+cask "android-commandlinetools"
+cask "android-platform-tools"
+
+# Other tools already managed by Homebrew
+brew "blacktop/tap/lporg"
+brew "clamav"
+brew "scrcpy"
+brew "tailscale"
+brew "ffmpeg"
+brew "yt-dlp"
+
+# Apps already managed by Homebrew
+cask "betterdisplay"
+cask "cloudflare-warp"
+cask "macs-fan-control"
+cask "raycast"

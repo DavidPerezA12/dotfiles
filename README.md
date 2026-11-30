@@ -92,6 +92,13 @@ En ambos equipos se acuerda primero qué instalar siguiendo la
 [guía de selección](docs/INSTALL_CHOICES.md). Si solo se ha elegido parte de
 la lista, se instalan esas apps individualmente.
 
+El inventario Homebrew real del mini está en [Brewfile.mini](Brewfile.mini).
+Se comprueba con `make brew-check-mini`, sin instalar nada. Las apps y CLI
+que ya tiene fuera de Homebrew, y las diferencias de configuración, se
+describen en `docs/MINI_PROFILE.md` de Serverfiles. Los Brewfiles generales
+siguen siendo el catálogo compartido; su lista completa no es un requisito
+del mini ni un motivo para reinstalar lo que ya funciona.
+
 Opciones del instalador: `--no-brew`, `--no-nvim-sync` y `--no-iterm2` saltan
 partes, y `--verify` solo comprueba. `--links-only` y `make quick` solo
 reenlazan la configuración, sin descargas ni cambios de ajustes de apps.

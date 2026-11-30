@@ -49,6 +49,10 @@ either.
   `--no-iterm2` skip parts, `--links-only` only links config without downloads
   or app settings, and `--verify` only checks.
 - `Brewfile`: terminal and development tools. Installed by `install.sh`.
+- `Brewfile.mini`: Homebrew-managed shared tools and apps already present on
+  the reference mini. Check with `make brew-check-mini`. Serverfiles owns
+  the corresponding `docs/MINI_PROFILE.md` deployment profile; native tools
+  and apps outside Homebrew must not be reported missing from this inventory.
 - `Brewfile.apps`: GUI apps, from Homebrew casks or the App Store (`mas`).
   The "Essentials" section at the top comes first among the selected apps.
   This is not a requirement to install every app on the Mac mini.
