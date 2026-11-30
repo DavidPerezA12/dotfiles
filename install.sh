@@ -257,6 +257,7 @@ verify_nvim_config() {
 link_configuration() {
     link_dotfile "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
     link_dotfile "$DOTFILES_DIR/zprofile" "$HOME/.zprofile"
+    link_dotfile "$DOTFILES_DIR/zshenv" "$HOME/.zshenv"
     link_dotfile "$DOTFILES_DIR/p10k.zsh" "$HOME/.p10k.zsh"
     link_dotfile "$DOTFILES_DIR/config/nvim" "$HOME/.config/nvim"
     preserve_git_local_config
@@ -288,6 +289,7 @@ if [ "$VERIFY_ONLY" = "1" ]; then
     print_info "Verifying dotfiles without installing..."
     verify_link "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
     verify_link "$DOTFILES_DIR/zprofile" "$HOME/.zprofile"
+    verify_link "$DOTFILES_DIR/zshenv" "$HOME/.zshenv"
     verify_link "$DOTFILES_DIR/p10k.zsh" "$HOME/.p10k.zsh"
     verify_link "$DOTFILES_DIR/config/nvim" "$HOME/.config/nvim"
     verify_link "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
@@ -300,6 +302,7 @@ if [ "$VERIFY_ONLY" = "1" ]; then
     fi
     zsh -n "$DOTFILES_DIR/zshrc"
     zsh -n "$DOTFILES_DIR/zprofile"
+    zsh -n "$DOTFILES_DIR/zshenv"
     zsh -n "$DOTFILES_DIR/p10k.zsh"
     python3 "$DOTFILES_DIR/scripts/verify-zsh-prompt.py"
     verify_nvim_config
@@ -427,6 +430,7 @@ echo ""
 print_info "Verifying symlinks..."
 verify_link "$DOTFILES_DIR/zshrc" "$HOME/.zshrc"
 verify_link "$DOTFILES_DIR/zprofile" "$HOME/.zprofile"
+verify_link "$DOTFILES_DIR/zshenv" "$HOME/.zshenv"
 verify_link "$DOTFILES_DIR/p10k.zsh" "$HOME/.p10k.zsh"
 verify_link "$DOTFILES_DIR/config/nvim" "$HOME/.config/nvim"
 verify_link "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
