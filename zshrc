@@ -144,3 +144,73 @@ fi
 
 # Vite+ (https://viteplus.dev), only where it's installed.
 [[ -r "$HOME/.config/vite-plus/env" ]] && . "$HOME/.config/vite-plus/env"
+
+# cmux: one workspace per machine (docs/CMUX.md). Inside cmux, a terminal whose
+# workspace title starts with "Mac mini" or "PC Legion" (case-insensitive, e.g.
+# the "Mac Mini M1 8gb" layout) connects to that machine over SSH by itself,
+# also when cmux restores the workspace on relaunch. A layout's tab can ask for
+# a command there with CONECTAR in its "env" (e.g. "legion btop").
+# `conectar [mini|legion [command...]]` does the same in the current terminal;
+# with a command, it runs it there and then leaves a shell open (zsh on the
+# mini, PowerShell on the Legion). Uses the `macmini` and `legion` SSH hosts.
+# If the connection drops (ssh exits with 255), it retries every 5 s, up to
+# 12 times in a row (Ctrl-C stops it). Leaving with `exit` doesn't retry.
+# On the mini itself none of this connects anywhere: it has its own scripts.
+_cmux_en_mini() {
+  [[ "$(sysctl -n hw.model 2>/dev/null)" == Macmini* ]]
+}
+_cmux_titulo() {
+  cmux current-workspace --json 2>/dev/null | plutil -extract workspace.title raw -o - - 2>/dev/null
+}
+_cmux_orden_maquina() {
+  case "${1:l}" in
+    "mac mini"*)  _cmux_en_mini && return 1; reply=(macmini) ;;
+    "pc legion"*) reply=(legion pwsh -NoLogo) ;;
+    *) return 1 ;;
+  esac
+}
+conectar() {
+  local titulo inicio rc intentos=0
+  local -a orden reply
+  case "${1:l}" in
+    mini|macmini) titulo="Mac mini" ;;
+    legion)       titulo="PC Legion" ;;
+    "")           titulo="$(_cmux_titulo)" ;;
+    *) echo "usage: conectar [mini|legion [command...]]" >&2; return 1 ;;
+  esac
+  (( $# )) && shift
+  if ! _cmux_orden_maquina "$titulo"; then
+    echo "conectar: '$titulo' is not another machine" >&2; return 1
+  fi
+  orden=("${reply[@]}")
+  if (( $# )); then
+    if [[ "${orden[1]}" == legion ]]; then
+      orden+=(-NoExit -Command "$@")
+    else
+      orden+=("zsh -lc '$*; exec zsh -l'")
+    fi
+  fi
+  while true; do
+    inicio=$SECONDS
+    ssh -t -o ConnectTimeout=8 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 "${orden[@]}"
+    rc=$?
+    (( rc == 255 )) || return $rc
+    (( SECONDS - inicio > 30 )) && intentos=0
+    if (( ++intentos > 12 )); then
+      echo "conectar: no connection to $titulo. Run conectar to try again." >&2
+      return 255
+    fi
+    echo "conectar: lost the connection to $titulo; retry $intentos/12 in 5 s (Ctrl-C to stop)" >&2
+    sleep 5
+  done
+}
+if [[ -o interactive && -n "$CMUX_WORKSPACE_ID" && -z "$SSH_CONNECTION" && -z "$TMUX" ]] &&
+   (( $+commands[cmux] )) && ! _cmux_en_mini; then
+  if [[ -n "$CONECTAR" ]]; then
+    conectar ${(z)CONECTAR}
+  else
+    _cmux_orden_maquina "$(_cmux_titulo)" && conectar
+  fi
+fi
+(( $+commands[mini] )) || alias mini='conectar mini'
+(( $+commands[legion] )) || alias legion='conectar legion'

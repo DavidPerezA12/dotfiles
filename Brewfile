@@ -12,6 +12,8 @@ brew "ripgrep"
 brew "fd"
 brew "fzf"
 brew "lazygit"
+brew "btop"
+brew "macmon" if Hardware::CPU.arm?  # Apple Silicon only; bin/fans reads it
 brew "tomanthony/brews/itermocil"
 cask "iterm2"
 cask "font-meslo-for-powerlevel10k"  # MesloLGS NF, the font in the iTerm2 profile

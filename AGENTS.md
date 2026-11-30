@@ -62,11 +62,15 @@ either.
   `~/.ssh/config`, which stays local. The real name and account live in
   `~/.ssh/config.local`; `config/ssh/config.local.example` is its template.
 - `config/iterm2`: iTerm2 preferences, loaded from this folder.
+- `config/cmux`, `bin/fans` and the `cmux` block in `zshrc`: cmux with one
+  workspace per machine; `make cmux` applies them. See `docs/CMUX.md`.
 - `scripts/macos-defaults.sh`: David's macOS settings, applied with
   `make macos`.
 - `docs/MACOS_SETUP.md`: sign-ins and things installed by hand.
 - `docs/MAC_MINI.md`: how to reach the Mac mini: SSH, T3 Code, its
   monitoring panel, and Tailscale DNS problems.
+- `docs/CMUX.md`: cmux layouts, `conectar`, `fans` and how to copy cmux
+  settings to another Mac.
 - `docs/SYNC.md`: compare both checkouts with GitHub and preserve work before
   applying shared changes; symlinks and Tailscale do not sync Macs.
 

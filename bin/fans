@@ -1,0 +1,39 @@
+#!/bin/zsh
+# fans: fan speed, CPU/GPU temperature and power of this Mac (Apple Silicon),
+# read with macmon, without sudo. Same output as `fans` on the Windows PC.
+# `fans -Watch [seconds]` repeats it (Ctrl-C to stop). See docs/CMUX.md.
+macmon=${commands[macmon]:-/opt/homebrew/bin/macmon}
+[[ -x $macmon ]] || { print -u2 "fans: falta macmon (brew install macmon, solo Apple Silicon)"; exit 1; }
+watch=0 seg=3
+case "${1:l}" in
+  -w|-watch|--watch) watch=1; [[ -n "$2" ]] && seg=$2 ;;
+  "") ;;
+  *) print -u2 "uso: fans [-Watch [segundos]]"; exit 1 ;;
+esac
+while true; do
+  $macmon pipe -s 1 -i 500 2>/dev/null | /usr/bin/python3 -I -c '
+import json, sys, time
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    print("ADVERTENCIA: No se pudieron leer los ventiladores", file=sys.stderr); sys.exit(1)
+partes = []
+fans = d.get("fans") or []
+for i, f in enumerate(fans, 1):
+    rpm, mx = f.get("rpm") or 0, f.get("max_rpm") or 0
+    pct = f" ({rpm / mx:.0%} de {mx})" if mx else ""
+    partes.append(f"Ventilador {i}: {rpm} rpm{pct}")
+if not fans:
+    partes.append("sin ventiladores")
+t = d.get("temp") or {}
+for nombre, clave in (("CPU", "cpu_temp_avg"), ("GPU", "gpu_temp_avg")):
+    if t.get(clave):
+        partes.append(f"{nombre} {t[clave]:.0f} °C")
+w = d.get("sys_power")
+if w is not None:
+    partes.append(f"{w:.1f} W")
+print(time.strftime("%H:%M:%S"), " ", " | ".join(partes))
+' || exit 1
+  (( watch )) || break
+  sleep $seg
+done

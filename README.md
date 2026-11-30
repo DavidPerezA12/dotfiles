@@ -16,7 +16,7 @@ Lo uso para tres cosas:
 | Área | Qué configura |
 | --- | --- |
 | Shell | [Zsh](zshrc) con Oh My Zsh, Powerlevel10k, sugerencias y resaltado de sintaxis |
-| Terminal | [Preferencias de iTerm2](config/iterm2) y la fuente MesloLGS NF |
+| Terminal | [Preferencias de iTerm2](config/iterm2) y la fuente MesloLGS NF. [cmux](docs/CMUX.md) con un workspace por máquina (`btop` y [`fans`](bin/fans)) y `conectar` para entrar en las otras por SSH |
 | Editor | [Neovim](config/nvim/README.md) con LSP, Telescope, Treesitter, depuración y Copilot |
 | Git | [Config compartida](.gitconfig): alias, diffs legibles, `rerere`, login con `gh` |
 | SSH | Un host `macmini` por Tailscale, en [config/ssh/config](config/ssh/config) |
