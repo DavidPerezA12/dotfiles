@@ -8,3 +8,7 @@ if [[ ! -o login ]]; then
   unset _dir
   typeset -U path PATH
 fi
+
+# Vite+ (https://viteplus.dev), only where it's installed. In zshenv so that
+# scripts and `ssh host cmd` find `vp` too, not only interactive shells.
+[[ -r "$HOME/.config/vite-plus/env" ]] && . "$HOME/.config/vite-plus/env"

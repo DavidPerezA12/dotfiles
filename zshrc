@@ -142,9 +142,6 @@ if [[ -o interactive && -s "$HOME/.iterm2_shell_integration.zsh" ]]; then
   source "$HOME/.iterm2_shell_integration.zsh"
 fi
 
-# Vite+ (https://viteplus.dev), only where it's installed.
-[[ -r "$HOME/.config/vite-plus/env" ]] && . "$HOME/.config/vite-plus/env"
-
 # cmux: one workspace per machine (docs/CMUX.md). Inside cmux, a terminal whose
 # workspace title starts with "Mac mini" or "PC Legion" (case-insensitive, e.g.
 # the "Mac Mini M1 8gb" layout) connects to that machine over SSH by itself,
