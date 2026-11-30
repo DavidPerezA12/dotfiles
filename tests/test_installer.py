@@ -22,7 +22,7 @@ class InstallerTests(unittest.TestCase):
         (self.repo / 'config/ssh').mkdir()
         (self.repo / 'scripts').mkdir()
         shutil.copy2(SOURCE, self.repo / 'install.sh')
-        for name in ['zshrc', 'zprofile', 'p10k.zsh', '.gitignore_global']:
+        for name in ['zshrc', 'zprofile', 'zshenv', 'p10k.zsh', '.gitignore_global']:
             (self.repo / name).write_text('# fixture\n')
         (self.repo / '.gitconfig').write_text('[include]\n path = ~/.gitconfig.local\n')
         (self.repo / 'config/ssh/config').write_text('Host fixture-mini\n HostName fixture.example\n')
