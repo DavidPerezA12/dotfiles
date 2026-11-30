@@ -1,0 +1,2 @@
+# Keep terminal panes equally readable when focus moves between them.
+unfocused-split-opacity = 1
