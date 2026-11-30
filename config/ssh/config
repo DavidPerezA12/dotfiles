@@ -14,3 +14,14 @@ Host macmini
     UseKeychain yes
     ServerAliveInterval 30
     ServerAliveCountMax 4
+
+# Windows gaming PC (Lenovo Legion 5). OpenSSH for Windows, key only, reached
+# over Tailscale. The default remote shell is cmd; for an interactive session
+# run `ssh -t legion pwsh -NoLogo`.
+Host legion
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    AddKeysToAgent yes
+    UseKeychain yes
+    ServerAliveInterval 30
+    ServerAliveCountMax 4

@@ -3,3 +3,8 @@
 Host macmini
     HostName <mini>
     User <mac-account>
+
+# HostName is the PC's MagicDNS name, from `tailscale status`.
+Host legion
+    HostName <pc>
+    User <windows-account>
