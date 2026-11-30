@@ -60,28 +60,40 @@ path_prune_missing() {
   path=("${existing_path[@]}")
 }
 
-if [[ -x /opt/homebrew/bin/brew ]] && (( ! $+commands[brew] )); then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
+# Homebrew is in /opt/homebrew on Apple Silicon and /usr/local on Intel.
+for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if [[ -x $brew_bin ]] && (( ! $+commands[brew] )); then
+    eval "$($brew_bin shellenv)"
+    break
+  fi
+done
+unset brew_bin
+brew_prefix="${HOMEBREW_PREFIX:-/opt/homebrew}"
 
 export BUN_INSTALL="$HOME/.bun"
 export NVM_DIR="$HOME/.nvm"
 path_prepend "$HOME/.local/bin"
 path_prepend "$HOME/.grok/bin"
 path_prepend "$HOME/.kilo/bin"
+path_prepend "$HOME/.opencode/bin"
 path_prepend "$BUN_INSTALL/bin"
-path_prepend "/opt/homebrew/opt/curl/bin"
-path_prepend "/opt/homebrew/opt/openjdk/bin"
-path_prepend "/opt/homebrew/opt/libpq/bin"
+path_prepend "$brew_prefix/opt/curl/bin"
+# `java` is the latest openjdk; without it (e.g. only openjdk@17), use that.
+if [[ -d "$brew_prefix/opt/openjdk/bin" ]]; then
+  path_prepend "$brew_prefix/opt/openjdk/bin"
+else
+  path_prepend "$brew_prefix/opt/openjdk@17/bin"
+fi
+path_prepend "$brew_prefix/opt/libpq/bin"
 path_append "$HOME/.local/share/nvim/mason/bin"
 
 # Android SDK, from android-commandlinetools in the Brewfile. Gradle and the
 # SDK tools use JDK 17 through JAVA_HOME; `java` stays the latest openjdk.
-if [[ -d /opt/homebrew/share/android-commandlinetools ]]; then
-  export ANDROID_HOME="/opt/homebrew/share/android-commandlinetools"
+if [[ -d "$brew_prefix/share/android-commandlinetools" ]]; then
+  export ANDROID_HOME="$brew_prefix/share/android-commandlinetools"
   export ANDROID_SDK_ROOT="$ANDROID_HOME"
-  [[ -d /opt/homebrew/opt/openjdk@17 ]] &&
-    export JAVA_HOME="/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
+  [[ -d "$brew_prefix/opt/openjdk@17" ]] &&
+    export JAVA_HOME="$brew_prefix/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
   path_append "$ANDROID_HOME/cmdline-tools/latest/bin"
   path_append "$ANDROID_HOME/platform-tools"
   path_append "$ANDROID_HOME/emulator"
@@ -90,6 +102,7 @@ fi
 path_prune_missing
 
 unfunction path_prepend path_append path_prune_missing
+unset brew_prefix
 
 if (( $+commands[nvim] )); then
   export EDITOR="nvim"
