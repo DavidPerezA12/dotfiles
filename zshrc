@@ -141,3 +141,6 @@ alias claude-yolo='claude --dangerously-skip-permissions'
 if [[ -o interactive && -s "$HOME/.iterm2_shell_integration.zsh" ]]; then
   source "$HOME/.iterm2_shell_integration.zsh"
 fi
+
+# Vite+ (https://viteplus.dev), only where it's installed.
+[[ -r "$HOME/.config/vite-plus/env" ]] && . "$HOME/.config/vite-plus/env"
